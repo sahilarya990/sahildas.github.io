@@ -95,6 +95,13 @@ const PORTFOLIO_KB = {
       summary: 'Lumière Salon is a responsive website — Home, About, Services and Contact — designed independently for desktop, tablet and mobile.',
       contribution: ['Four pages designed per breakpoint', 'Service-card grid system', 'Booking-focused CTAs'],
       note: null
+    },
+    {
+      key: 'campus-event-ai', title: 'Campus Event AI', category: 'Campus Event Discovery Platform · UI/UX',
+      blurb: 'A personalized event-discovery platform for NIT Rourkela students, aggregating official and student-posted events into one feed.',
+      summary: 'Campus Event AI is a UX case study and high-fidelity interactive prototype solving fragmented event discovery — students missing relevant events because announcements are scattered across WhatsApp, Instagram, posters and official pages.',
+      contribution: ['UX research & synthesis', 'Personas, empathy map & journey map', 'Information architecture & user flows', 'Low-fidelity wireframes & a usability-test plan', 'High-fidelity interactive prototype'],
+      note: 'Design-only project: a completed case study and prototype, not a built or shipped product — development has not started.'
     }
   ],
 

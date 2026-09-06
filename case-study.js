@@ -25,6 +25,40 @@
    ========================================================================== */
 
 /* ══════════════════════════════════════════════════════════════════════
+   00. ICONS
+   --------------------------------------------------------------------------
+   A small, reused set of inline-SVG paths — the same stroke-icon language
+   already used across the main site (site-wide rule: svg[viewBox]{fill:none;
+   stroke:currentColor}). Used to break up prose with quick visual anchors
+   (persona/role, tools, pain points, process steps…) instead of relying on
+   text alone. Purely decorative — every icon is aria-hidden.
+   ══════════════════════════════════════════════════════════════════════ */
+const CSP_ICON_PATHS = {
+  compass: '<circle cx="12" cy="12" r="8.5"/><path d="m14.2 9.8-1.7 4.4-4.4 1.7 1.7-4.4 4.4-1.7Z"/>',
+  warning: '<path d="M12 3 3 20h18L12 3Z"/><path d="M12 10v4"/><path d="M12 17v.01"/>',
+  person: '<circle cx="12" cy="8" r="3.3"/><path d="M5 19.5c1.4-4 4-6 7-6s5.6 2 7 6"/>',
+  wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 2"/>',
+  check: '<path d="M4.5 12.5 9 17l10.5-11"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12v.01"/>',
+  layers: '<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M4.5 12 12 16l7.5-4"/>',
+  grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/>',
+  refresh: '<path d="M4 4.5v5h5"/><path d="M20 19.5v-5h-5"/><path d="M5.5 9A7 7 0 0 1 19 12.5"/><path d="M18.5 15A7 7 0 0 1 5 11.5"/>',
+  spark: '<path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3Z"/>',
+  launch: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20 20"/>',
+};
+function cspIcon(name, cls) {
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"${cls ? ` class="${cls}"` : ''}>${CSP_ICON_PATHS[name] || ''}</svg>`;
+}
+/* Deterministic cycles so multi-item lists (process steps, feature cards)
+   get visual variety without needing a hand-picked icon per project. */
+const CSP_STEP_CYCLE = ['search', 'compass', 'layers', 'grid', 'refresh', 'launch'];
+const CSP_FEATURE_CYCLE = ['spark', 'layers', 'grid', 'refresh', 'launch', 'check'];
+
+
+/* ══════════════════════════════════════════════════════════════════════
    01. CONTENT
    ══════════════════════════════════════════════════════════════════════ */
 const CSP_IMG = 'images/case-study-info/';
@@ -32,7 +66,7 @@ const CSP_IMG = 'images/case-study-info/';
 const CASE_STUDY_PAGES = {
 
   'vidyapeeth360': {
-    num: '01', title: 'Vidyapeeth360', kicker: 'Case Study · Institution Management Platform',
+    num: '02', title: 'Vidyapeeth360', kicker: 'Case Study · Institution Management Platform',
     tagline: 'Brand identity and a responsive landing page for an institution management platform — designed and then built end to end.',
     accentA: '#3b82f6', accentB: '#f97316',
     role: 'UI/UX Designer + Frontend', tools: 'Figma AI · Claude · GitHub · HTML/CSS/JS', timeline: 'HelpRevX internship · 2026',
@@ -113,7 +147,7 @@ const CASE_STUDY_PAGES = {
   },
 
   'helprevx': {
-    num: '02', title: 'HelpRevX', kicker: 'Case Study · Brand Identity System',
+    num: '03', title: 'HelpRevX', kicker: 'Case Study · Brand Identity System',
     tagline: 'A first step toward a modern, scalable brand identity — logo, colour system and applications, built during my design internship.',
     accentA: '#2c5ff9', accentB: '#ff4102',
     role: 'Brand & Visual Design (Internship)', tools: 'Figma', timeline: 'HelpRevX internship · 2026',
@@ -190,7 +224,7 @@ const CASE_STUDY_PAGES = {
   },
 
   'nexus-ai': {
-    num: '04', title: 'Nexus AI', kicker: 'Case Study · AI Platform Dashboard',
+    num: '05', title: 'Nexus AI', kicker: 'Case Study · AI Platform Dashboard',
     tagline: 'A developer dashboard concept for managing an AI API platform — usage analytics, model management and team controls in one calm, data-dense interface.',
     accentA: '#22d3ee', accentB: '#6366f1',
     role: 'UI/UX Design', tools: 'Figma', timeline: '1stop.ai internship · Live industry project',
@@ -261,7 +295,7 @@ const CASE_STUDY_PAGES = {
   },
 
   'healthpulse': {
-    num: '03', title: 'HealthPulse', kicker: 'Case Study · Fitness Mobile App',
+    num: '04', title: 'HealthPulse', kicker: 'Case Study · Fitness Mobile App',
     tagline: 'A personal health companion — fitness tracking, AI coaching, nutrition and sleep, unified into one premium mobile experience.',
     accentA: '#22c55e', accentB: '#3b82f6',
     role: 'UI/UX Design', tools: 'Figma', timeline: '1stop.ai internship · Live industry project',
@@ -332,7 +366,7 @@ const CASE_STUDY_PAGES = {
   },
 
   'grocery': {
-    num: '05', title: 'ClearCart', kicker: 'Case Study · Grocery Delivery App',
+    num: '06', title: 'ClearCart', kicker: 'Case Study · Grocery Delivery App',
     tagline: 'A mobile-first grocery delivery app designed around speed, clarity and confidence — from browsing to checkout to live order tracking.',
     accentA: '#22c55e', accentB: '#f97316',
     role: 'UI/UX Design', tools: 'Figma', timeline: 'Training project · 1stop.ai internship',
@@ -396,7 +430,7 @@ const CASE_STUDY_PAGES = {
   },
 
   'edtech': {
-    num: '06', title: 'SkillForge', kicker: 'Case Study · EdTech Landing Page',
+    num: '07', title: 'SkillForge', kicker: 'Case Study · EdTech Landing Page',
     tagline: 'An EdTech landing page designed to communicate value, trust and outcomes to career-focused learners in one scannable page.',
     accentA: '#3b82f6', accentB: '#facc15',
     role: 'UI/UX Design', tools: 'Figma', timeline: 'Training project · 1stop.ai internship',
@@ -465,7 +499,7 @@ const CASE_STUDY_PAGES = {
   },
 
   'seller-dashboard': {
-    num: '07', title: 'Seller Dashboard', kicker: 'Case Study · Ecommerce Seller Dashboard',
+    num: '08', title: 'Seller Dashboard', kicker: 'Case Study · Ecommerce Seller Dashboard',
     tagline: 'A mobile dashboard that gives a small ecommerce seller a quick snapshot of business health, without a full analytics suite to dig through.',
     accentA: '#0ea5e9', accentB: '#eab308',
     role: 'UI/UX Design', tools: 'Figma', timeline: 'Self-directed project',
@@ -529,7 +563,7 @@ const CASE_STUDY_PAGES = {
   },
 
   'salon': {
-    num: '08', title: 'Lumière Salon', kicker: 'Case Study · Responsive Website',
+    num: '09', title: 'Lumière Salon', kicker: 'Case Study · Responsive Website',
     tagline: 'A fully responsive four-page website for a spa and salon business, designed independently for desktop, tablet and mobile.',
     accentA: '#d97706', accentB: '#78350f',
     role: 'UI/UX Design', tools: 'Figma', timeline: 'Training project · 1stop.ai internship',
@@ -589,10 +623,109 @@ const CASE_STUDY_PAGES = {
 
     contribution: ['Site naming (Lumière Salon)', 'Four pages × three breakpoints', 'Service-card system', 'Booking-focused CTAs'],
     outcome: 'Delivered as a complete Figma prototype — Lumière Salon — with dedicated desktop, tablet and mobile layouts for every page.'
+  },
+
+  'campus-event-ai': {
+    num: '01', title: 'Campus Event AI', kicker: 'Case Study · Campus Event Discovery Platform',
+    tagline: 'Campus events don\'t come from one place — official notices, WhatsApp groups, Instagram stories and posters all compete for attention. This case study designs one personalized feed instead.',
+    accentA: '#6d5efc', accentB: '#f97316',
+    role: 'UX Research · UI/UX Design', tools: 'Figma · FigJam · Figma Make', timeline: 'Self-directed project',
+    heroImage: { src: 'images/campus-event-ai-new.png', alt: 'Campus Event AI landing page — "Never Miss an Event That Matters to You"' },
+    liveLink: { label: 'View Interactive Prototype ↗', href: 'https://diary-menu-14033607.figma.site' },
+    secondaryLink: { label: 'View Full Case Study ↗', href: 'https://buffer-layout-94586591.figma.site' },
+    statusNote: 'Design-only project: a completed UX case study and a high-fidelity interactive prototype. The product itself has not been built — development hasn\'t started.',
+
+    overview: 'Campus Event AI is a personalized event-discovery platform designed for NIT Rourkela students. Official institute events are published on the college website; club and student events get promoted through WhatsApp and Instagram. Students shouldn\'t have to check both — so this case study aggregates every source into one feed, personalized to each student\'s interests and behaviour.',
+    problem: 'Students miss relevant campus events because event information is scattered across WhatsApp, Instagram, posters, event groups and official pages, with no single personalized discovery experience. The problem isn\'t that events aren\'t announced — it\'s that relevant events fail to reach the right student at the right time.',
+
+    audience: {
+      intro: 'Research was conducted through personal college experience plus targeted interviews — student interviews, an organiser interview, observation of the campus environment, and analysis of existing WhatsApp/Instagram communication patterns — presented authentically, not overstated. The clearest finding: the same campus student is often both an event-goer and an event-poster, and both sides run into the same discovery problem from opposite ends.',
+      personas: [
+        {
+          role: 'Arjun — Campus Student', context: '"Help me find upcoming events I actually care about without searching through WhatsApp all the time."',
+          goals: ['Discover events related to his interests', 'Know about an event before registration closes', 'Save events he wants to attend and remember them later'],
+          needs: ['Find event information easily, without digging through old posters and WhatsApp messages', 'Know the full venue name clearly, not an unfamiliar abbreviation'],
+          painPoints: ['Discovers an event too late, or misses the announcement entirely', 'Forgets the timing and can\'t find the original poster again', 'Can\'t easily tell whether an event is actually relevant to him']
+        },
+        {
+          role: 'Riya — Campus Student & Club Organiser', context: '"Help my event reach students who are genuinely interested in the topic instead of depending only on repeated promotion." The same account, a different behavioural role — not a separate one.',
+          goals: ['Post complete event information easily', 'Reach students who are actually interested', 'Increase registrations without spamming every channel'],
+          needs: ['A straightforward way to capture and categorise complete event information'],
+          painPoints: ['Registration stays low despite promotion', 'Has to repeatedly re-share the same poster across WhatsApp, Instagram and physical posters because some students always miss it']
+        }
+      ]
+    },
+    needs: [
+      { title: 'Personalized discovery', text: 'See events based on personal interests, without checking every channel every day.' },
+      { title: 'Timely surfacing', text: 'Discover an event while there\'s still time to register — not after the deadline has passed.' },
+      { title: 'Memory support', text: 'Save and register for events, then get reminded automatically instead of relying on memory.' },
+      { title: 'Clear venue information', text: 'Know exactly where an event is, not just an abbreviation unfamiliar students can\'t place.' }
+    ],
+    painPoints: [
+      { problem: 'Event information is fragmented', why: 'Announcements are distributed across WhatsApp, Instagram, posters, event groups, friends and official website pages, with no single place to check.', implication: 'Aggregate both official NITR events and student/club-posted events into one unified, personalized feed, each clearly labelled by source.' },
+      { problem: 'Discovery is passive and often too late', why: 'Students rely on stumbling across an announcement rather than actively searching, so a relevant event can be missed entirely or found after registration has closed.', implication: 'Prioritise upcoming events and surface registration deadlines prominently in the feed.' },
+      { problem: 'Students forget event timing after registering', why: 'Registering for an event doesn\'t guarantee remembering it — students may forget the date, time or venue and then can\'t find the original poster again.', implication: 'Smart reminders sent automatically before an event, independent of registration.' },
+      { problem: 'Not every event is relevant to every student', why: 'A generic feed treats every student the same, even though interests vary widely across technical, cultural, sports and other categories.', implication: 'AI-driven recommendations ranked by selected interests and behaviour — search, view, save, register.' },
+      { problem: 'Venue abbreviations confuse students', why: 'Venue names or abbreviations can be unfamiliar, especially to newer students who haven\'t explored the campus fully.', implication: 'Always show the full venue name, not just an internal abbreviation.' },
+      { problem: 'Low registration despite repeated promotion', why: 'Organisers repeatedly promote the same event across multiple channels because some interested students always miss the announcement.', implication: 'Route events toward students with matching interests instead of relying on broad, repeated promotion.' }
+    ],
+    uxGoals: [
+      { title: 'Personalized discovery', text: 'Surface events based on each student\'s interests and behaviour, not one generic list.' },
+      { title: 'Upcoming-event visibility', text: 'Make events happening soon easy to find before registration deadlines close.' },
+      { title: 'Search & filtering', text: 'Let active search complement passive recommendations for students who know what they want.' },
+      { title: 'Saved & registered events', text: 'Let students return to events they care about without searching again.' },
+      { title: 'Timely reminders', text: 'Reduce missed events caused by forgetting after registration.' },
+      { title: 'Clear venue information', text: 'Remove ambiguity around where an event actually is.' }
+    ],
+    chains: [
+      { need: 'Event announcements are scattered across WhatsApp, Instagram and posters.', insight: 'Students miss announcements and discover relevant events too late.', decision: 'A personalized home feed surfaces relevant events before they\'re missed.' },
+      { need: 'Students forget event timings after registering.', insight: 'Registering doesn\'t guarantee remembering — a missed reminder means a missed event.', decision: 'Registered-event reminders are sent automatically before the event starts.' },
+      { need: 'Students don\'t know which events are relevant to them.', insight: 'A generic feed treats every student the same, even though interests differ widely.', decision: 'AI-powered personalized recommendations, ranked by selected interests and behaviour.' },
+      { need: 'Not every event has the same registration process.', insight: 'The original assumption was a single "Register Now" button — research revealed four distinct registration scenarios instead.', decision: 'A dynamic registration state — None / Offline / Online / External — each surfacing the correct next action.' },
+      { need: 'Students want relevant events; organisers want relevant students.', insight: '"Relevance matters more than volume" — a flat list of every upcoming event doesn\'t serve either side.', decision: 'Replaced a single "All Upcoming Events" list with "Recommended For You" and "Upcoming This Week" sections.' }
+    ],
+    userFlow: ['Discover', 'Evaluate', 'Save / Register', 'Remember', 'Attend'],
+
+    process: [
+      { h: 'Research', p: 'Interviewed students and a club organiser, observed the campus environment, and analysed existing WhatsApp/Instagram event-communication patterns.' },
+      { h: 'Define', p: 'Traced findings into personas, an empathy map, a journey map and one problem statement: students need a reliable, personalized, timely way to discover events that match their interests.' },
+      { h: 'Architect', p: 'Mapped the information architecture and user flows for both sides of the same account — discovering events and posting them — plus a unified data model combining official and student/club-posted events.' },
+      { h: 'Wireframe & plan testing', p: 'Built low-fidelity wireframes in Figma and planned a scenario-based usability test with a think-aloud protocol, covering discovery, registration clarity, saving, reminders and venue information.' },
+      { h: 'Iterate on evidence', p: 'Two low-fidelity screens changed directly because of research: a single "Register Now" button became four registration states, and a flat event list became relevance-ranked sections.' },
+      { h: 'High-fidelity prototype', p: 'Designed and prototyped the full experience — landing page, onboarding, personalized feed, event details, search, calendar and the event-posting flow — as an interactive Figma Make build.' }
+    ],
+
+    cardsHeading: 'Key features',
+    cards: [
+      { h: 'Personalized feed', p: 'AI-ranked upcoming events with interest-based filtering and a plain-language reason for each recommendation.' },
+      { h: 'Unified event sources', p: 'Official NIT Rourkela events and student/club-posted events combined into one feed, each clearly labelled by source.' },
+      { h: 'Dynamic registration', p: 'Four registration states — None, Offline, Online, External — each surfacing the correct next action instead of one generic button.' },
+      { h: 'Smart reminders', p: 'Saved and registered events get automatic reminders, independent of whether registration is required.' },
+      { h: 'Post an Event', p: 'A five-step event-posting flow — Basic Info, Event Details, Registration, Organizer, Preview — with AI-suggested categorisation an organiser can still edit.' }
+    ],
+
+    screens: [
+      { src: CSP_IMG + 'campus-event-ai-ui/home-feed.png', alt: 'Campus Event AI personalized home feed', caption: 'Home — a personalized feed led by "For You" recommendations and an upcoming-deadlines alert.' },
+      { src: CSP_IMG + 'campus-event-ai-ui/event-details.png', alt: 'Campus Event AI event details page', caption: 'Event Details — venue, format, eligibility and registration state shown together on one page.' },
+      { src: CSP_IMG + 'campus-event-ai-ui/discover.png', alt: 'Campus Event AI discover and search page', caption: 'Discover — full-text search with category filters and Recommended / Upcoming / Closing Soon sorting.' },
+      { src: CSP_IMG + 'campus-event-ai-ui/post-event.png', alt: 'Campus Event AI post an event form', caption: 'Post an Event — step one of a five-step flow for organisers to publish an event.' },
+      { src: CSP_IMG + 'campus-event-ai-ui/calendar.png', alt: 'Campus Event AI calendar view', caption: 'Calendar — every event and deadline for the month, colour-coded and expandable by day.' }
+    ],
+
+    learnings: [
+      'Designing around one focused problem made every decision easier to evaluate and defend.',
+      'Small-scale qualitative research — personal experience plus a handful of interviews — can still surface strong, actionable insights when findings are traced directly to design decisions.',
+      'Designing for a recommendation system means thinking about interest signals from the start, not layering them on top of a finished UI.',
+      'Keeping technical complexity behind the interface — AI assists, but never overrides what an organiser explicitly enters — keeps the product trustworthy.'
+    ],
+
+    contribution: ['UX research & synthesis', 'Personas, empathy map & journey map', 'Information architecture & user flows', 'Low-fidelity wireframes & a usability-test plan', 'High-fidelity interactive prototype'],
+    outcome: 'Campus Event AI is a completed UX case study and a high-fidelity interactive prototype for a personalized campus event-discovery platform — not a shipped product. Usability testing and development are the next steps, not something already delivered.',
+    quote: { text: 'Students don\'t necessarily need more event announcements. They need the right events surfaced at the right time.', cite: 'Core research insight' }
   }
 };
 
-const CSP_ORDER = ['vidyapeeth360', 'helprevx', 'healthpulse', 'nexus-ai', 'grocery', 'edtech', 'seller-dashboard', 'salon'];
+const CSP_ORDER = ['campus-event-ai', 'vidyapeeth360', 'helprevx', 'healthpulse', 'nexus-ai', 'grocery', 'edtech', 'seller-dashboard', 'salon'];
 
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -613,28 +746,49 @@ function cspOverview(p) {
   <section class="csp__sec" id="overview">
     <div class="wrap">
       <div class="csp__sec-head reveal">
-        <p class="csp__sec-k">Overview</p>
+        <p class="csp__sec-k">${cspIcon('compass')}Overview</p>
         <h2 class="csp__sec-t">${esc(p.title)} at a glance</h2>
       </div>
-      <div class="reveal" data-delay="60"><p>${esc(p.overview)}</p></div>
-      ${p.problem ? `
-      <div class="reveal" data-delay="120" style="margin-top:1.6rem">
-        <p class="csp__sec-k" style="margin-bottom:.6rem">The challenge</p>
-        <p>${esc(p.problem)}</p>
-      </div>` : ''}
+      <div class="csp__intro-grid reveal" data-delay="60">
+        <div class="csp__card csp__intro-card">
+          <span class="csp__chip">${cspIcon('compass')}</span>
+          <h3>At a glance</h3>
+          <p>${esc(p.overview)}</p>
+        </div>
+        ${p.problem ? `
+        <div class="csp__card csp__intro-card">
+          <span class="csp__chip">${cspIcon('warning')}</span>
+          <h3>The challenge</h3>
+          <p>${esc(p.problem)}</p>
+        </div>` : ''}
+      </div>
     </div>
   </section>`;
+}
+
+/** Shared "numbered item" card used by both User Needs and UX Goals —
+ *  an icon chip + the running number, so the list reads as scannable
+ *  tiles rather than a bare stack of headings. */
+function cspNumItem(icon, i, title, text) {
+  return `
+    <div class="csp__num">
+      <div class="csp__num-top">
+        <span class="csp__chip csp__chip--sm">${cspIcon(icon)}</span>
+        <span class="csp__num-n">${String(i + 1).padStart(2, '0')}</span>
+      </div>
+      <h4>${esc(title)}</h4><p>${esc(text)}</p>
+    </div>`;
 }
 
 function cspPersonaHTML(per) {
   return `
     <div class="csp__persona">
-      <p class="csp__persona-role">${esc(per.role)}</p>
+      <p class="csp__persona-role"><span class="csp__chip csp__chip--round">${cspIcon('person')}</span>${esc(per.role)}</p>
       ${per.context ? `<p class="csp__persona-ctx">${esc(per.context)}</p>` : ''}
       <div class="csp__persona-grid">
-        <div class="csp__persona-col"><h5>Goals</h5><ul>${per.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>
-        <div class="csp__persona-col"><h5>Needs</h5><ul>${per.needs.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>
-        <div class="csp__persona-col"><h5>Pain points</h5><ul>${per.painPoints.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="csp__persona-col"><h5>${cspIcon('target')}Goals</h5><ul>${per.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>
+        <div class="csp__persona-col"><h5>${cspIcon('layers')}Needs</h5><ul>${per.needs.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>
+        <div class="csp__persona-col"><h5>${cspIcon('warning')}Pain points</h5><ul>${per.painPoints.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
       </div>
     </div>`;
 }
@@ -654,8 +808,7 @@ function cspResearch(p) {
         <p class="csp__sub-k">User Needs</p>
         <h3 class="csp__sub-t">What they need from the product</h3>
       </div>
-      <div class="csp__nums reveal" data-delay="60">${p.needs.map((n, i) => `
-        <div class="csp__num"><span class="csp__num-n">${String(i + 1).padStart(2, '0')}</span><h4>${esc(n.title)}</h4><p>${esc(n.text)}</p></div>`).join('')}</div>`;
+      <div class="csp__nums reveal" data-delay="60">${p.needs.map((n, i) => cspNumItem('target', i, n.title, n.text)).join('')}</div>`;
   }
   if (p.painPoints?.length) {
     body += `
@@ -665,10 +818,13 @@ function cspResearch(p) {
       </div>
       <div class="csp__pains reveal" data-delay="60">${p.painPoints.map((pt) => `
         <div class="csp__pain">
-          <p class="csp__pain-problem">${esc(pt.problem)}</p>
+          <div class="csp__pain-head">
+            <span class="csp__chip csp__chip--round csp__chip--pain">${cspIcon('warning')}</span>
+            <p class="csp__pain-problem">${esc(pt.problem)}</p>
+          </div>
           <div class="csp__pain-body">
             <p class="csp__pain-why">${esc(pt.why)}</p>
-            <p class="csp__pain-tag">Design implication</p>
+            <p class="csp__pain-tag">${cspIcon('arrow')}Design implication</p>
             <p class="csp__pain-implication">${esc(pt.implication)}</p>
           </div>
         </div>`).join('')}</div>`;
@@ -677,7 +833,7 @@ function cspResearch(p) {
   <section class="csp__sec" id="research">
     <div class="wrap">
       <div class="csp__sec-head reveal">
-        <p class="csp__sec-k">Research</p>
+        <p class="csp__sec-k">${cspIcon('search')}Research</p>
         <h2 class="csp__sec-t">Understanding the user</h2>
       </div>
       ${body}
@@ -689,8 +845,7 @@ function cspGoals(p) {
   if (!p.uxGoals?.length && !p.chains?.length) return '';
   let body = '';
   if (p.uxGoals?.length) {
-    body += `<div class="csp__nums reveal" data-delay="60">${p.uxGoals.map((g, i) => `
-      <div class="csp__num"><span class="csp__num-n">${String(i + 1).padStart(2, '0')}</span><h4>${esc(g.title)}</h4><p>${esc(g.text)}</p></div>`).join('')}</div>`;
+    body += `<div class="csp__nums reveal" data-delay="60">${p.uxGoals.map((g, i) => cspNumItem('target', i, g.title, g.text)).join('')}</div>`;
   }
   if (p.chains?.length) {
     body += `
@@ -700,16 +855,16 @@ function cspGoals(p) {
       </div>
       <div class="csp__chain reveal" data-delay="60">${p.chains.map((c) => `
         <div class="csp__chain-i">
-          <div class="csp__chain-row"><span class="csp__chain-tag">Need</span><p>${esc(c.need)}</p></div>
-          <div class="csp__chain-row"><span class="csp__chain-tag">Insight</span><p>${esc(c.insight)}</p></div>
-          <div class="csp__chain-row csp__chain-row--decision"><span class="csp__chain-tag">Decision</span><p>${esc(c.decision)}</p></div>
+          <div class="csp__chain-row"><span class="csp__chain-tag">${cspIcon('warning')}Need</span><p>${esc(c.need)}</p></div>
+          <div class="csp__chain-row"><span class="csp__chain-tag">${cspIcon('spark')}Insight</span><p>${esc(c.insight)}</p></div>
+          <div class="csp__chain-row csp__chain-row--decision"><span class="csp__chain-tag">${cspIcon('check')}Decision</span><p>${esc(c.decision)}</p></div>
         </div>`).join('')}</div>`;
   }
   return `
   <section class="csp__sec" id="goals">
     <div class="wrap">
       <div class="csp__sec-head reveal">
-        <p class="csp__sec-k">Goals</p>
+        <p class="csp__sec-k">${cspIcon('target')}Goals</p>
         <h2 class="csp__sec-t">UX goals</h2>
       </div>
       ${body}
@@ -737,7 +892,11 @@ function cspProcess(p) {
         <h3 class="csp__sub-t">How it came together</h3>
       </div>
       <div class="csp__steps reveal" data-delay="60">
-        ${p.process.map((s) => `<div class="csp__step"><div><h4>${esc(s.h)}</h4><p>${esc(s.p)}</p></div></div>`).join('')}
+        ${p.process.map((s, i) => `
+          <div class="csp__step">
+            <span class="csp__step-node">${cspIcon(CSP_STEP_CYCLE[i % CSP_STEP_CYCLE.length])}</span>
+            <div><h4>${esc(s.h)}</h4><p>${esc(s.p)}</p></div>
+          </div>`).join('')}
       </div>`;
   }
   if (p.cards?.length) {
@@ -747,7 +906,11 @@ function cspProcess(p) {
         <h3 class="csp__sub-t">${esc(p.cardsHeading || 'Key decisions')}</h3>
       </div>
       <div class="csp__cards reveal" data-delay="60">
-        ${p.cards.map((c) => `<div class="csp__card"><h4>${esc(c.h)}</h4><p>${esc(c.p)}</p></div>`).join('')}
+        ${p.cards.map((c, i) => `
+          <div class="csp__card">
+            <span class="csp__chip">${cspIcon(CSP_FEATURE_CYCLE[i % CSP_FEATURE_CYCLE.length])}</span>
+            <h4>${esc(c.h)}</h4><p>${esc(c.p)}</p>
+          </div>`).join('')}
       </div>`;
   }
   if (p.learnings?.length) {
@@ -756,13 +919,14 @@ function cspProcess(p) {
         <p class="csp__sub-k">Reflection</p>
         <h3 class="csp__sub-t">What I learned</h3>
       </div>
-      <ul class="csp__l-list reveal" data-delay="60">${p.learnings.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
+      <ul class="csp__l-list reveal" data-delay="60">${p.learnings.map((l) => `
+        <li><span class="csp__l-icon">${cspIcon('check')}</span><span>${esc(l)}</span></li>`).join('')}</ul>`;
   }
   return `
   <section class="csp__sec" id="process">
     <div class="wrap">
       <div class="csp__sec-head reveal">
-        <p class="csp__sec-k">Process</p>
+        <p class="csp__sec-k">${cspIcon('refresh')}Process</p>
         <h2 class="csp__sec-t">Design direction</h2>
       </div>
       ${body}
@@ -776,7 +940,7 @@ function cspScreens(p) {
   <section class="csp__sec" id="screens">
     <div class="wrap">
       <div class="csp__sec-head reveal">
-        <p class="csp__sec-k">Screens</p>
+        <p class="csp__sec-k">${cspIcon('grid')}Screens</p>
         <h2 class="csp__sec-t">Selected screens</h2>
       </div>
       <div class="csp__screens reveal" data-delay="60">
@@ -800,16 +964,18 @@ function cspResult(p) {
   <section class="csp__sec" id="result">
     <div class="wrap">
       <div class="csp__sec-head reveal">
-        <p class="csp__sec-k">Result</p>
+        <p class="csp__sec-k">${cspIcon('launch')}Result</p>
         <h2 class="csp__sec-t">Where it landed</h2>
       </div>
       ${p.contribution?.length ? `
       <div class="csp__sub" style="margin-top:0">
         <p class="csp__sub-k">Contribution</p>
       </div>
-      <ul class="csp__l-list reveal" data-delay="40">${p.contribution.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+      <ul class="csp__l-list reveal" data-delay="40">${p.contribution.map((c) => `
+        <li><span class="csp__l-icon">${cspIcon('check')}</span><span>${esc(c)}</span></li>`).join('')}</ul>` : ''}
       ${p.outcome ? `
-      <div class="reveal" data-delay="80" style="margin-top:1.85rem">
+      <div class="csp__card reveal" data-delay="80" style="margin-top:1.85rem">
+        <span class="csp__chip">${cspIcon('compass')}</span>
         <p class="csp__sub-k" style="margin-bottom:.6rem">Outcome</p>
         <p>${esc(p.outcome)}</p>
       </div>` : ''}
@@ -852,10 +1018,11 @@ function cspRender(p) {
         <p class="csp__k reveal" data-delay="60">${esc(p.kicker)}</p>
         <h1 class="csp__t reveal" data-delay="120">${esc(p.title)}</h1>
         <p class="csp__tag reveal" data-delay="180">${esc(p.tagline)}</p>
+        ${p.statusNote ? `<p class="csp__status reveal" data-delay="200">${esc(p.statusNote)}</p>` : ''}
         <dl class="csp__meta reveal" data-delay="240">
-          <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
-          <div><dt>Tools</dt><dd>${esc(p.tools)}</dd></div>
-          <div><dt>Timeline</dt><dd>${esc(p.timeline)}</dd></div>
+          <div><dt>${cspIcon('person')}Role</dt><dd>${esc(p.role)}</dd></div>
+          <div><dt>${cspIcon('wrench')}Tools</dt><dd>${esc(p.tools)}</dd></div>
+          <div><dt>${cspIcon('clock')}Timeline</dt><dd>${esc(p.timeline)}</dd></div>
         </dl>
       </div>
       <div class="csp__hero-visual reveal" data-delay="200">
@@ -889,6 +1056,7 @@ function cspRender(p) {
       <p class="csp__next-k reveal">Want to see the project in context?</p>
       <div class="csp__cta-row reveal" data-delay="40">
         ${p.liveLink ? `<a class="csp__cta-btn csp__cta-btn--fill" href="${esc(p.liveLink.href)}" target="_blank" rel="noopener noreferrer" data-cursor="btn">${esc(p.liveLink.label)}</a>` : ''}
+        ${p.secondaryLink ? `<a class="csp__cta-btn csp__cta-btn--out" href="${esc(p.secondaryLink.href)}" target="_blank" rel="noopener noreferrer" data-cursor="btn">${esc(p.secondaryLink.label)}</a>` : ''}
         <a class="csp__cta-btn csp__cta-btn--out" href="index.html#contact" data-cursor="btn">Let's Work Together →</a>
       </div>
 

@@ -31,7 +31,8 @@ const AI_PROJECT_ALIASES = {
   'grocery': ['clearcart', 'clear cart', 'grocery'],
   'edtech': ['skillforge', 'skill forge', 'edtech', 'ed tech'],
   'seller-dashboard': ['seller dashboard', 'ecommerce dashboard', 'e-commerce dashboard', 'seller'],
-  'salon': ['lumiere', 'lumière', 'salon']
+  'salon': ['lumiere', 'lumière', 'salon'],
+  'campus-event-ai': ['campus event ai', 'campus event', 'event ai', 'event discovery']
 };
 
 function aiNormalize(s) {

@@ -734,10 +734,13 @@ body.cur-on .cur{opacity:1}
 }
 
 /* — Enhanced: pinned stack —
-   400svh ÷ 3 gaps between 4 sheets = one full viewport of scroll per
-   transition, after the first project's free initial view. */
+   Paging is wheel-driven now (one gesture = one card, see Workstage in
+   script.js), not scroll-distance-driven — so the stage no longer needs
+   scroll runway proportional to the slide count. Just enough extra height
+   for position:sticky to actually have room to pin, plus a short buffer
+   on either side so entering/leaving the pinned zone doesn't feel abrupt. */
 .wstage{position:relative}
-.wstage--on{height:400svh}
+.wstage--on{height:calc(100svh + 18rem)}
 .wstage--on .wstage__pin{
   position:sticky;top:0;height:100svh;overflow:hidden;display:block;
 }
@@ -786,6 +789,10 @@ body.cur-on .cur{opacity:1}
 .mood--4{background:
   radial-gradient(ellipse 52% 44% at 25% 30%, rgba(139,92,246,.28), transparent 62%),
   radial-gradient(ellipse 48% 40% at 78% 70%, rgba(236,72,153,.20), transparent 64%);
+}
+.mood--5{background:
+  radial-gradient(ellipse 52% 44% at 24% 32%, rgba(99,102,241,.30), transparent 62%),
+  radial-gradient(ellipse 48% 40% at 78% 68%, rgba(249,115,22,.18), transparent 64%);
 }
 
 /* — Progress: 01 / 04 + a thin fill — */

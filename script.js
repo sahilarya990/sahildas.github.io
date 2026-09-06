@@ -25,7 +25,7 @@
 const CASE_STUDIES = {
 
   'vidyapeeth360': {
-    num: '01',
+    num: '02',
     title: 'Vidyapeeth360',
     sub: 'Institution Management Platform',
     tags: ['UI/UX', 'SaaS', 'Web'],
@@ -54,7 +54,7 @@ const CASE_STUDIES = {
   },
 
   'helprevx': {
-    num: '02',
+    num: '03',
     title: 'HelpRevX',
     sub: 'Brand Identity System',
     tags: ['Branding', 'Product Design'],
@@ -78,7 +78,7 @@ const CASE_STUDIES = {
   },
 
   'healthpulse': {
-    num: '03',
+    num: '04',
     title: 'HealthPulse',
     sub: 'Fitness Mobile App',
     tags: ['Mobile App', 'UX'],
@@ -101,7 +101,7 @@ const CASE_STUDIES = {
   },
 
   'nexus-ai': {
-    num: '04',
+    num: '05',
     title: 'Nexus AI',
     sub: 'SaaS Web Dashboard',
     tags: ['SaaS', 'Dashboard', 'UI/UX'],
@@ -124,7 +124,7 @@ const CASE_STUDIES = {
   },
 
   'grocery': {
-    num: '05',
+    num: '06',
     title: 'ClearCart',
     sub: 'Grocery Delivery App',
     tags: ['Mobile App', 'UI/UX'],
@@ -147,7 +147,7 @@ const CASE_STUDIES = {
   },
 
   'edtech': {
-    num: '06',
+    num: '07',
     title: 'SkillForge',
     sub: 'EdTech Landing Page',
     tags: ['Landing Page', 'UI/UX'],
@@ -170,7 +170,7 @@ const CASE_STUDIES = {
   },
 
   'seller-dashboard': {
-    num: '07',
+    num: '08',
     title: 'Seller Dashboard',
     sub: 'Ecommerce Seller Dashboard',
     tags: ['Dashboard', 'UI/UX'],
@@ -193,7 +193,7 @@ const CASE_STUDIES = {
   },
 
   'salon': {
-    num: '08',
+    num: '09',
     title: 'Lumière Salon',
     sub: 'Responsive Website',
     tags: ['Responsive Design', 'UI/UX'],
@@ -213,15 +213,39 @@ const CASE_STUDIES = {
     outcome: 'Delivered as a complete Figma prototype — Lumière Salon — with dedicated desktop, tablet and mobile layouts for every page.',
     contribution: ['Site concept & naming (Lumière Salon)', 'Responsive page design (desktop/tablet/mobile)', 'Component system', 'Booking flow'],
     gallery: ['images/case-study-info/responsive-web-saloon-uiPic/page 1-phone.png']
-  }
+  },
 
   /* 'responsive-website' was retired from the page to keep Explorations to
      four selected pieces. Re-add a card with data-project to bring it back. */
+
+  'campus-event-ai': {
+    num: '01',
+    title: 'Campus Event AI',
+    sub: 'Campus Event Discovery Platform',
+    tags: ['UI/UX', 'Product Design', 'Web'],
+    cover: 'images/campus-event-ai-new.png',
+    role: 'UX Research · UI/UX Design',
+    tools: 'Figma · FigJam · Figma Make',
+    timeline: 'Self-directed project',
+    overview: 'Campus Event AI is a personalized event-discovery platform for NIT Rourkela students. Official institute events live on the college website while club and student events spread through WhatsApp and Instagram — this case study aggregates both into one feed, personalized to each student\'s interests and behaviour.',
+    problem: 'Students miss relevant campus events because information is scattered across WhatsApp, Instagram, posters and official pages, with no single personalized discovery experience. The problem isn\'t that events aren\'t announced — it\'s that relevant events fail to reach the right student at the right time.',
+    approach: [
+      'Interviewed students and a club organiser, observed the campus environment, and analysed existing WhatsApp/Instagram event-communication patterns',
+      'Traced findings into personas, an empathy map, a journey map and a single problem statement',
+      'Mapped the information architecture and user flows for both discovering events and posting them',
+      'Designed low-fidelity wireframes and a scenario-based usability-test protocol',
+      'Built a complete high-fidelity interactive prototype, from landing page through the event-posting flow'
+    ],
+    design: 'A dark, indigo-and-orange landing experience leading into a calmer light-mode product — a personalized feed, clear registration states, and reminders that keep the discovery loop honest to the research.',
+    outcome: 'Delivered as a completed UX case study and a high-fidelity interactive prototype. Development has not started — usability testing and a real build are the next steps, not something already delivered.',
+    contribution: ['UX research & synthesis', 'Personas, empathy map & journey map', 'Information architecture & user flows', 'Low-fidelity wireframes', 'High-fidelity prototype'],
+    gallery: ['images/case-study-info/campus-event-ai-ui/event-details.png']
+  }
 };
 
 /* Every project now has a full case-study write-up (case-study.js) and
    opens as a dedicated page instead of the slide-in panel above. */
-const FULL_PAGE_STUDIES = ['vidyapeeth360', 'helprevx', 'healthpulse', 'nexus-ai', 'grocery', 'edtech', 'seller-dashboard', 'salon'];
+const FULL_PAGE_STUDIES = ['vidyapeeth360', 'helprevx', 'healthpulse', 'nexus-ai', 'grocery', 'edtech', 'seller-dashboard', 'salon', 'campus-event-ai'];
 
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -611,15 +635,38 @@ const Parallax = {
 /* ══════════════════════════════════════════════════════════════════════
    08b. WORK STAGE  —  the scroll-driven Selected Work showcase
    ----------------------------------------------------------------------
-   Desktop + motion: the stage is tall, its viewport pins, and scroll
-   position maps to a continuous index x ∈ [0, N-1]. A lerped copy of x
-   trails the raw scroll-derived value by a few frames — that trailing lag
-   is what makes the crossfade read as flowing motion rather than content
-   snapped 1:1 to the scrollbar. Each slide's distance from the smoothed
-   index drives opacity, translate and scale, so project 01 dissolves into
-   02 as one continuous story. Mobile / reduced motion: the class never
-   goes on and the slides read as a normal stacked flow.
+   Desktop + motion: the stage pins, and one wheel/trackpad gesture
+   advances exactly one card — a discrete step, not a scrubbed crossfade
+   tied 1:1 to scroll distance. Each step still tweens smoothly between
+   the two integer positions (reusing the same per-slide render math as
+   before), so it reads as "one scroll, one card" rather than a slideshow
+   cut. Mobile / reduced motion: the class never goes on and the slides
+   read as a normal stacked flow.
    ══════════════════════════════════════════════════════════════════════ */
+/* Evaluates the site's own --e cubic-bezier(.16,1,.3,1) in JS, so a
+   JS-driven animation (Workstage's card tween) accelerates/decelerates
+   on the exact same curve as every CSS-transitioned hover, reveal and
+   panel elsewhere — one consistent motion "feel" site-wide instead of a
+   generic ease that happens to be close. */
+function makeBezierEase(x1, y1, x2, y2) {
+  const A = (a1, a2) => 1 - 3 * a2 + 3 * a1;
+  const B = (a1, a2) => 3 * a2 - 6 * a1;
+  const C = (a1) => 3 * a1;
+  const bezX = (t) => ((A(x1, x2) * t + B(x1, x2)) * t + C(x1)) * t;
+  const bezY = (t) => ((A(y1, y2) * t + B(y1, y2)) * t + C(y1)) * t;
+  const bezXd = (t) => (3 * A(x1, x2) * t + 2 * B(x1, x2)) * t + C(x1);
+  return (x) => {
+    let t = x;
+    for (let i = 0; i < 6; i++) {
+      const d = bezXd(t);
+      if (Math.abs(d) < 1e-6) break;
+      t -= (bezX(t) - x) / d;
+    }
+    return bezY(Math.max(0, Math.min(1, t)));
+  };
+}
+const SITE_EASE = makeBezierEase(.16, 1, .3, 1);
+
 const Workstage = {
   init() {
     const stage = $('#wstage');
@@ -641,13 +688,17 @@ const Workstage = {
     }));
 
     let on = false, x = 0, raf = null;
+    let index = 0;                 // which card is currently settled (integer 0..N-1)
+    let animating = false;         // true while tweening between two cards
+    let wasPinned = false;         // edge-detects "just arrived at" the pinned zone
 
-    const targetX = () => {
+    /* True exactly while position:sticky is holding the stage at the top
+       of the viewport — i.e. there's still pin room both above and below.
+       Wheel events are only intercepted during this window; outside it,
+       scroll behaves completely normally. */
+    const isPinned = () => {
       const r = stage.getBoundingClientRect();
-      const span = r.height - innerHeight;
-      if (span <= 0) return 0;
-      const t = Math.min(1, Math.max(0, -r.top / span));
-      return t * (N - 1);
+      return r.top <= 1 && r.bottom >= innerHeight - 1;
     };
 
     /* Stacked sheets, not a crossfade: each slide sits at translateY(0)
@@ -695,21 +746,71 @@ const Workstage = {
       rail.forEach((li, i) => li.classList.toggle('on', i === act));
     };
 
-    const loop = () => {
-      if (!on) { raf = null; return; }
-      const t = targetX();
-      x += (t - x) * 0.15;                              // the flow: trail the true position, don't snap to it
-      render(x);
-      raf = (Math.abs(t - x) > 0.0015) ? requestAnimationFrame(loop) : null;
+    /* Tween x from wherever it sits to the next/previous integer card,
+       eased on the site's own curve, reusing the exact same render() the
+       old scroll-scrubbed version used. One call = one card's worth of
+       travel — matches --t-l (.7s), the site's "long" transition length. */
+    const animateTo = (target) => {
+      target = Math.min(N - 1, Math.max(0, target));
+      if (raf) cancelAnimationFrame(raf);
+      if (target === index) { x = index; render(x); animating = false; return; }
+      const from = x, dur = 700, start = performance.now();
+      animating = true;
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        x = from + (target - from) * SITE_EASE(t);
+        render(x);
+        if (t < 1) { raf = requestAnimationFrame(step); }
+        else { x = target; index = target; animating = false; raf = null; render(x); }
+      };
+      raf = requestAnimationFrame(step);
     };
-    const kick = () => { if (on && !raf) raf = requestAnimationFrame(loop); };
+
+    /* One wheel/trackpad GESTURE = one card — not one wheel *event*.
+       A single physical scroll (a mouse-wheel notch under Windows/macOS
+       smooth-scrolling, or a trackpad flick) fires a whole burst of many
+       small wheel events, not one; treating every individual event as its
+       own trigger is what made this feel broken — one flick could race
+       through several cards. Instead, only the first event after a short
+       quiet period starts a step; everything else in that same burst
+       (including inertia trailing off afterwards) just extends the quiet
+       timer without doing anything, so it takes a fresh, separate gesture
+       to advance again. */
+    let burstTimer = null;
+    const BURST_GAP = 260; // ms of silence that marks "this gesture has ended"
+
+    const onWheel = (e) => {
+      if (!on) return;
+      const pinned = isPinned();
+
+      if (pinned && !wasPinned) {                        // just arrived — enter from the near end
+        index = e.deltaY > 0 ? 0 : N - 1;
+        x = index;
+        render(x);
+      }
+      wasPinned = pinned;
+      if (!pinned) return;
+
+      const goingDown = e.deltaY > 0;
+      if ((goingDown && index === N - 1) || (!goingDown && index === 0)) return; // boundary: release to native scroll
+      if (Math.abs(e.deltaY) < 2) { e.preventDefault(); return; }               // ignore near-zero noise
+
+      e.preventDefault();
+
+      const isNewGesture = burstTimer === null;
+      clearTimeout(burstTimer);
+      burstTimer = setTimeout(() => { burstTimer = null; }, BURST_GAP);
+
+      if (isNewGesture && !animating) animateTo(index + (goingDown ? 1 : -1));
+    };
 
     const sync = () => {
       const want = DESKTOP() && !REDUCED;
       if (want === on) return;
       on = want;
       stage.classList.toggle('wstage--on', on);
-      if (on) { x = targetX(); render(x); kick(); }
+      clearTimeout(burstTimer); burstTimer = null; animating = false;
+      if (on) { index = 0; x = 0; wasPinned = false; render(x); }
       else slides.forEach((s, i) => {
         s.style.cssText = '';
         const { kids, cover } = parts[i];
@@ -719,8 +820,8 @@ const Workstage = {
     };
 
     sync();
-    onScroll(kick);
-    addEventListener('resize', () => { sync(); if (on) kick(); });
+    addEventListener('wheel', onWheel, { passive: false });
+    addEventListener('resize', () => { sync(); if (on) render(x); });
 
     /* Cursor-based 3D tilt + a whisper of parallax on the mockup — desktop,
        fine pointer, motion allowed only. Kept independent of the rAF loop
